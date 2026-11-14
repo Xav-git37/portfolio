@@ -1,4 +1,7 @@
 ---
+
+import { Image } from 'astro:assets';
+import logo from '../assets/astro.svg';
 ---
 
 <!doctype html>
@@ -27,7 +30,7 @@
 		</header>
 		<div class="moi">
 			<div class="int">
-				<h1>🎓 Élève-ingénieur — Télécom SudParis (IP Paris)</h1>
+				<h5>🎓 Élève-ingénieur — Télécom SudParis (IP Paris)</h5>
 			</div>
 			<div class="inf">
 				<div class="apropos">
@@ -36,7 +39,7 @@
 					<h5>Passionné par le développement, la rigueur algorithmique et la conception technique, doté d'une solide culture scientifique.</h5>
 
 				</div>
-				<img src="" alt="">
+				<Image src={logo} alt="logo" />
 			</div>
 			<div class="click">
 				<button class="dow">
@@ -59,15 +62,16 @@
 		margin: 0;
 		width: 100%;
 		height: 100%;
-		background: rgba(14, 29, 69, 0.85);
+		background-color: #0b1329;
 	}
 	header {
+		top: 0;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 18%;
+		padding: 0 max(20px, calc((100% - 1100px) / 2));
 		height: 80px;
-		background: rgba(14, 29, 69, 0.85);
+		background-color: #0a1229;
 		backdrop-filter: blur(12px);
 		position: sticky;
 		border-bottom: 1px solid #009dff;
@@ -107,4 +111,41 @@
 		background: #00c5ff;
 		color: white;
 	}
+
+	.moi{
+		margin: 5% auto 0 auto; /* Centre le bloc horizontalement */
+   	 	width: fit-content;     /* Resserre la largeur au plus près du contenu */
+    	max-width: 64%;         /* Empêche le bloc de dépasser l'alignement du header */
+		background-color: red;
+		padding: 25px 35px;     /* Marge intérieure uniforme autour du contenu */
+		box-sizing: border-box;
+		border-radius: 12px;
+	}
+
+	.int{
+		padding: 0;
+	}
+
+	.inf {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 40px;              /* Espace contrôlé entre ton texte et le logo Astro */
+		padding: 0;
+		
+
+	}
+	.click{
+		padding: 0;
+	}
+
+	.click button {
+		margin-right: 2%;
+		border-radius: 50px;
+		font-weight: 600;
+		border: none;
+  		cursor: pointer;
+	}
+
+
 </style>

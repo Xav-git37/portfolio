@@ -48,14 +48,46 @@ import logo from '../assets/XAVPHOTO.jpeg';
 				<button class="link">
 					LinkedIn
 				</button>
-				<button class="disc">
+				<button id="apropos" class="disc">
 					Discutons-en
 				</button>
 			</div>
 		</div>
 		<div class="apropos2">
-			<h1>À propos</h1>
-			<p>Actuellement élève-ingénieur en informatique généraliste à Télécom SudParis (Institut Polytechnique de Paris), je construis mon parcours à la croisée des mathématiques, de la rigueur des classes préparatoires (CPGE MPSI/MP) et de l'ingénierie logicielle. Curieux, analytique et investi dans mes projets techniques et associatifs, je cherche à concevoir des solutions robustes et efficaces.</p>
+			<h1 >À propos</h1>
+			<p id="expertise">Actuellement élève-ingénieur en informatique généraliste à Télécom SudParis (Institut Polytechnique de Paris), je construis mon parcours à la croisée des mathématiques, de la rigueur des classes préparatoires (CPGE MPSI/MP) et de l'ingénierie logicielle. Curieux, analytique et investi dans mes projets techniques et associatifs, je cherche à concevoir des solutions robustes et efficaces.</p>
+		</div>
+		<div  class="skills">
+			<h1 id="apropos">Skills & Langues</h1>
+			<div class="conteneur">
+				<div class="langages">
+					<h2>LANGAGES</h2>
+					<div>Bash</div>
+					<div>Python</div>
+					<div>Java</div>
+					<div>SQL</div>
+					<div>C</div>
+				</div>
+				<div class="env">
+					<h2>OUTILS ET ENVIRONNEMENTS</h2>
+					<div>VS Code</div>
+					<div>Eclipse</div>
+					<div>Arduino</div>
+					<div>Linux</div>
+				</div>
+			</div>
+			<div class="fr">
+				<h2>🇫🇷 Français</h2>
+				<h2>Natif</h2>
+			</div>
+			<div class="en">
+				<h2>🇬🇧 Anglais</h2>
+				<h2>B2-C1</h2>
+			</div>
+			<div class="es">
+				<h2>🇪🇸 Espagnol</h2>
+				<h2>A2</h2>
+			</div>
 		</div>
 
 		<footer>
@@ -72,6 +104,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		width: 100%;
 		min-height: 100vh;
 		background-color: #0b1329;
+		scroll-behavior: smooth;
 	}
 	header {
 		top: 0;
@@ -124,11 +157,11 @@ import logo from '../assets/XAVPHOTO.jpeg';
 	}
 
 	.moi{
-		margin: 5% auto 0 auto; /* Centre le bloc horizontalement */
-   	 	width: fit-content;     /* Resserre la largeur au plus près du contenu */
-    	max-width: 64%;         /* Empêche le bloc de dépasser l'alignement du header */
+		margin: 5% auto 0 auto; 
+   	 	width: fit-content;    
+    	max-width: 64%;         
 		background-color: #0f1936;
-		padding: 25px 35px;     /* Marge intérieure uniforme autour du contenu */
+		padding: 25px 35px;     
 		box-sizing: border-box;
 		border: 1px solid #009dff;
 		border-radius: 25px;
@@ -201,7 +234,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		
 	}
 
-	.apropos2 h1::before{
+	.apropos2 h1::before, .skills h1::before{
 		content: '';
 		display: inline-block;
 		width: 8px;
@@ -212,11 +245,11 @@ import logo from '../assets/XAVPHOTO.jpeg';
 	}
 
 	.apropos2 {
-		margin: 5% auto 0 auto; /* Centre le bloc horizontalement */
-   	 	width: fit-content;     /* Resserre la largeur au plus près du contenu */
-    	max-width: 64%;         /* Empêche le bloc de dépasser l'alignement du header */
+		margin: 5% auto 0 auto;
+   	 	width: fit-content;     
+    	max-width: 64%;         
 		background-color: #0f1936;
-		padding: 25px 35px;     /* Marge intérieure uniforme autour du contenu */
+		padding: 25px 35px;     
 		box-sizing: border-box;
 		border: 1px solid #009dff;
 		border-radius: 25px;
@@ -229,6 +262,47 @@ import logo from '../assets/XAVPHOTO.jpeg';
 	}
 	.apropos2 p{
 		color: #75839b;
+	}
+
+	.skills{
+		margin: 5% auto 0 auto; 
+    	max-width: 64%;        
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.skills h1{
+		color: white;
+	}
+
+	.skills .conteneur{
+		display: flex;
+		justify-content: space-around;
+		color: white;
+	}
+
+	.skills .conteneur .langages, .skills .conteneur .env{
+		background-color: #0b1329;
+		border-radius: 25px;
+		border: 1px solid #009dff;
+		width: 40%;
+		margin-top: 3%;
+		margin-bottom: 5%;
+		
+	}
+
+
+
+	.fr, .en, .es{
+		display: flex;
+		justify-content: space-between;
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		margin-top: 2%;
+		
 	}
 
 

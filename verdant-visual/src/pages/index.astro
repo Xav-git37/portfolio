@@ -30,7 +30,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		</header>
 		<div class="moi">
 			<div class="int">
-				<h5>🎓 Élève-ingénieur — Télécom SudParis (IP Paris)</h5>
+				<h5> Élève-ingénieur — Télécom SudParis (IP Paris)</h5>
 			</div>
 			<div class="inf">
 				<div class="apropos">
@@ -53,6 +53,14 @@ import logo from '../assets/XAVPHOTO.jpeg';
 				</button>
 			</div>
 		</div>
+		<div class="apropos2">
+			<h1>À propos</h1>
+			<p>Actuellement élève-ingénieur en informatique généraliste à Télécom SudParis (Institut Polytechnique de Paris), je construis mon parcours à la croisée des mathématiques, de la rigueur des classes préparatoires (CPGE MPSI/MP) et de l'ingénierie logicielle. Curieux, analytique et investi dans mes projets techniques et associatifs, je cherche à concevoir des solutions robustes et efficaces.</p>
+		</div>
+
+		<footer>
+			<p>© 2026 Xavier Dufy</p>
+		</footer>
 		
 	</body>
 </html>
@@ -193,5 +201,49 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		
 	}
 
+	.apropos2 h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.apropos2 {
+		margin: 5% auto 0 auto; /* Centre le bloc horizontalement */
+   	 	width: fit-content;     /* Resserre la largeur au plus près du contenu */
+    	max-width: 64%;         /* Empêche le bloc de dépasser l'alignement du header */
+		background-color: #0f1936;
+		padding: 25px 35px;     /* Marge intérieure uniforme autour du contenu */
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.apropos2 h1{
+		color: white;
+		
+		
+	}
+	.apropos2 p{
+		color: #75839b;
+	}
+
+
+
+	footer{
+		display: flex;
+		justify-content: center;
+		background-color: #111a3a;
+		padding: 3rem 2rem;
+		margin-top: 5%;
+		border-top: 1px solid #009dff;
+	}
+
+	footer p{
+		color: #75839b;
+	}
 
 </style>

@@ -21,7 +21,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 			<nav>
 				<ul>
 					<li class="AP"><a href="#apropos">À propos</a></li>
-					<li class="EX"><a href="#expertise">Expertise</a></li>
+					<li class="EX"><a href="#expertise">Compétences</a></li>
 					<li class="PA"><a href="#parcours">Parcours</a></li>
 					<li class="CO"><a href="#contact">Contact</a></li>
 					<li><a class="PDF" href="#">CV PDF</a></li>
@@ -62,18 +62,22 @@ import logo from '../assets/XAVPHOTO.jpeg';
 			<div class="conteneur">
 				<div class="langages">
 					<h2>LANGAGES</h2>
-					<div>Bash</div>
-					<div>Python</div>
-					<div>Java</div>
-					<div>SQL</div>
-					<div>C</div>
+					<div class="cont">
+						<div>Bash</div>
+						<div>Python</div>
+						<div>Java</div>
+						<div>SQL</div>
+						<div>C(Arduino)</div>
+					</div>	
 				</div>
 				<div class="env">
 					<h2>OUTILS ET ENVIRONNEMENTS</h2>
-					<div>VS Code</div>
-					<div>Eclipse</div>
-					<div>Arduino</div>
-					<div>Linux</div>
+					<div class="cont2">
+						<div>VS Code</div>
+						<div>Eclipse</div>
+						<div>Arduino</div>
+						<div>Linux</div>
+					</div>
 				</div>
 			</div>
 			<div class="fr">
@@ -87,6 +91,21 @@ import logo from '../assets/XAVPHOTO.jpeg';
 			<div class="es">
 				<h2>🇪🇸 Espagnol</h2>
 				<h2>A2</h2>
+			</div>
+		</div>
+		<div class="contact">
+			<h2>Contact</h2>
+			<p>Une opportunité de stage, un projet ou simplement envie d'échanger ? N'hésite pas à m'envoyer un email.</p>
+			<div class="click2">
+				<button class="mail">
+					Mail
+				</button>
+				<button class="linke">
+					LinkedIn
+				</button>
+				<button id="contact" class="git">
+					GitHub
+				</button>
 			</div>
 		</div>
 
@@ -278,20 +297,46 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		color: white;
 	}
 
-	.skills .conteneur{
+	.skills .conteneur {
 		display: flex;
-		justify-content: space-around;
-		color: white;
+		gap: 24px;
+		margin: 24px 0 32px;
 	}
 
-	.skills .conteneur .langages, .skills .conteneur .env{
+	.skills .conteneur h2 {
+		margin: 0 0 18px;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: #009dff;
+		overflow-wrap: break-word;
+	}
+
+	.skills .conteneur .langages,
+	.skills .conteneur .env {
+		flex: 1;
 		background-color: #0b1329;
-		border-radius: 25px;
+		border: 1px solid rgba(0, 157, 255, 0.35);
+		border-radius: 20px;
+		padding: 22px 24px;
+		min-width: 0;
+	}
+
+	.cont,
+	.cont2 {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.cont div,
+	.cont2 div {
+		padding: 8px 16px;
+		border-radius: 50px;
+		background-color: rgba(0, 157, 255, 0.08);
 		border: 1px solid #009dff;
-		width: 40%;
-		margin-top: 3%;
-		margin-bottom: 5%;
-		
+		color: #d6e2f5;
+		font-size: 0.95rem;
+		font-weight: 500;
 	}
 
 
@@ -303,6 +348,12 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		border: 1px solid #009dff;
 		margin-top: 2%;
 		
+	}
+
+	.fr h2, .es h2, .en h2{
+		padding: 8px 16px;
+		color: white;
+		font-size: 1.2rem;
 	}
 
 

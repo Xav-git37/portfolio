@@ -93,6 +93,28 @@ import logo from '../assets/XAVPHOTO.jpeg';
 				<h2>A2</h2>
 			</div>
 		</div>
+
+		<div class="formation">
+			<h1>Formation</h1>
+			<div class="contener">
+				<div class="inge">
+					<h2>EN COURS</h2>
+					<h3>Cycle Ingénieur en Informatique Généraliste</h3>
+					<p>Télécom SudParis — Institut Polytechnique de Paris (IP Paris), Évry(91)</p>
+				</div>
+				<div class="prepa">
+					<h2>CPGE</h2>
+					<h3>Classes Préparatoires aux Grandes Écoles (MPSI / MP Option Info)</h3>
+					<p>Lycée Descartes, Tours(37)</p>
+				</div>
+				<div class="lycee">
+					<h2>Lycée</h2>
+					<h3>Baccalauréat : Mention Très Bien</h3>
+					<p>Lycée Thérèse Planiol, Loches(37)</p>
+				</div>
+			</div>
+		</div>
+
 		<div class="contact">
 			<h2>Contact</h2>
 			<p>Une opportunité de stage, un projet ou simplement envie d'échanger ? N'hésite pas à m'envoyer un email.</p>
@@ -108,6 +130,8 @@ import logo from '../assets/XAVPHOTO.jpeg';
 				</button>
 			</div>
 		</div>
+
+		
 
 		<footer>
 			<p>© 2026 Xavier Dufy</p>
@@ -129,8 +153,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		top: 0;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		padding: 0 max(20px, calc((100% - 1100px) / 2));
+		justify-content: space-evenly;
 		height: 80px;
 		background-color: #0a1229;
 		width: auto;
@@ -355,6 +378,54 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		padding: 8px 16px;
 		color: white;
 		font-size: 1.2rem;
+	}
+
+	.formation{
+		margin: 5% auto 0 auto; 
+   	 	   
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.formation h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.formation h1, .formation h3{
+		color: white;
+	}
+
+	.formation h2{
+		color: #009dff;
+	}
+
+	.formation p{
+		color: #75839b;
+	}
+
+	.formation .contener {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	
+
+	.formation .prepa,.formation .lycee,.formation .inge {
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		border-radius: 20px;
+		padding: 22px 24px;
 	}
 
 	.contact{

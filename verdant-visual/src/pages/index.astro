@@ -15,10 +15,10 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		<title>Xavier Dufy</title>
 	</head>
 	<body>
-		<header>
-			<h2><a href="#xav">Xavier Dufy</a></h2>
+		<header >
+			<h2 ><a href="#xav">Xavier Dufy</a></h2>
 
-			<nav>
+			<nav >
 				<ul>
 					<li class="AP"><a href="#apropos">À propos</a></li>
 					<li class="EX"><a href="#expertise">Compétences</a></li>
@@ -28,7 +28,7 @@ import logo from '../assets/XAVPHOTO.jpeg';
 				</ul>
 			</nav>
 		</header>
-		<div class="moi">
+		<div id="xav" class="moi">
 			<div class="int">
 				<h5> Élève-ingénieur — Télécom SudParis (IP Paris)</h5>
 			</div>
@@ -94,22 +94,67 @@ import logo from '../assets/XAVPHOTO.jpeg';
 			</div>
 		</div>
 
-		<div class="formation">
+		<div class="projet">
+			<h1>Parcours professionnel & Projets</h1>
+			<div class="contener2">
+				<div class="GDS">
+					<h2>Septembre 2026 - Présent</h2>
+					<h3>Graines de Scientifiques : Projet GATE, Secrétaire</h3>
+					<p>Télécom SudParis – IP Paris</p>
+					<div class="tab">
+						<p>- Programme de vulgarisation scientifique auprès d'élèves d'une MJC et d'un collège d'Évry, mené par une
+équipe de 8 étudiants ingénieurs</p>
+						<p>- Gestion de l'information au sein de l'équipe</p>
+						<p>- Préparation et animation d'ateliers et de présentations devant des élèves, avec explication orale de
+	notions techniques  </p>
+					</div>
+					
+				</div>
+				<div class="Site">
+					<h2>Novembre 2026 - Décembre 2026</h2>
+					<h3>Portfolio</h3>
+					<p>Télécom SudParis – IP Paris</p>
+					<div class="tab">
+						<p>- Site présentant mes projets et mon parcours, conçu, développé et mis en ligne seul</p>
+					</div>
+					
+				</div>
+				<div class="TIPE">
+					<h2>Décembre 2025 - Juin 2026</h2>
+					<h3>TIPE : Amortisseur Dynamique Accordé</h3>
+					<p>Lycée Descartes</p>
+					<div class="tab">
+						<p>- Problématique : comment un amortisseur dynamique accordé peut-il limiter les oscillations et renforcer la
+	sécurité d'un bâtiment</p>
+						<p>- Construction d'une maquette (structure et amortisseur pendulaire), mesure de la période propre et du
+	décrément logarithmique</p>
+						<p>- Modélisation du système couplé structure-pendule (équations, petits angles, fonctions de transfert),
+	simulation Python avec et sans pendule</p>
+						<p id="parcours">- Optimisation de l'accord (critère de Den Hartog) et comparaison des types d'amortisseurs : passif, actif,
+	semi-actif, hybride</p>
+					</div>
+					
+				</div>
+				
+			</div>
+		</div>
+
+		<div  class="formation">
 			<h1>Formation</h1>
 			<div class="contener">
 				<div class="inge">
-					<h2>EN COURS</h2>
+					<h2>2026-2029</h2>
 					<h3>Cycle Ingénieur en Informatique Généraliste</h3>
 					<p>Télécom SudParis — Institut Polytechnique de Paris (IP Paris), Évry(91)</p>
 				</div>
 				<div class="prepa">
-					<h2>CPGE</h2>
+					<h2>2024-2026</h2>
 					<h3>Classes Préparatoires aux Grandes Écoles (MPSI / MP Option Info)</h3>
 					<p>Lycée Descartes, Tours(37)</p>
 				</div>
 				<div class="lycee">
-					<h2>Lycée</h2>
-					<h3>Baccalauréat : Mention Très Bien</h3>
+					<h2>2021-2024</h2>
+					<h3>Baccalauréat : Mention Très Bien / Spécialités Maths, Physique-Chimie et NSI</h3>
 					<p>Lycée Thérèse Planiol, Loches(37)</p>
 				</div>
 			</div>
@@ -378,6 +423,55 @@ import logo from '../assets/XAVPHOTO.jpeg';
 		padding: 8px 16px;
 		color: white;
 		font-size: 1.2rem;
+	}
+
+	.projet{
+		margin: 5% auto 0 auto; 
+   	 	   
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.projet h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.projet .TIPE,.projet .GDS,.projet .Site {
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		border-radius: 20px;
+		padding: 22px 24px;
+	}
+
+	.projet .contener2 {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.projet h1, .projet h3{
+		color: white;
+	}
+
+	.projet h2{
+		color: #009dff;
+	}
+
+	.projet p{
+		color: #75839b;
+	}
+	.tab{
+		margin-left: 4%;
 	}
 
 	.formation{

@@ -609,5 +609,129 @@ import logo from '../assets/XAVPHOTO.jpeg';
 	footer p{
 		color: #75839b;
 	}
+	@media (max-width: 1024px) {
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			width: auto;
+			max-width: none;
+			margin: 32px 24px 0;
+		}
+
+		header {
+			flex-wrap: wrap;
+			justify-content: space-between;
+			height: auto;
+			min-height: 80px;
+			padding: 0 24px;
+		}
+
+		header ul {
+			flex-wrap: wrap;
+			gap: 20px;
+			padding: 0;
+		}
+
+		.skills .conteneur {
+			flex-direction: column;
+		}
+
+		.click {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 20px;
+		}
+
+		.click button {
+			margin: 0;
+		}
+	}
+	@media (max-width: 700px) {
+		header {
+			flex-direction: column;
+			justify-content: center;
+			padding: 10px 8px;
+		}
+
+		header h2 {
+			margin: 0 0 10px;
+			font-size: 1.25rem;
+		}
+
+		header ul {
+			justify-content: center;
+			gap: 8px 10px;
+			margin: 0;
+		}
+
+		header ul a {
+			font-size: 13px;
+		}
+
+		.PDF {
+			display: inline-block;
+			padding: 7px 12px;
+		}
+
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			margin: 20px 12px 0;
+			padding: 20px 16px;
+			border-radius: 20px;
+		}
+
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			scroll-margin-top: 120px;
+		}
+
+		.moi {
+			text-align: center;
+		}
+
+		.inf {
+			flex-direction: column-reverse; /* photo au-dessus du nom */
+			gap: 8px;
+		}
+
+		.moi .logo {
+			width: 130px;
+			height: 130px;
+		}
+
+		h1 {
+			font-size: 1.5rem;
+		}
+
+		.click,
+		.click2 {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 12px;
+		}
+
+		.click button,
+		.click2 button {
+			justify-content: center;
+			width: 100%;
+		}
+
+		.skills .conteneur .langages,
+		.skills .conteneur .env,
+		.projet .TIPE, .projet .GDS, .projet .Site,
+		.formation .prepa, .formation .lycee, .formation .inge {
+			padding: 16px;
+		}
+
+		.fr h2, .en h2, .es h2 {
+			padding: 0 12px;
+			font-size: 1rem;
+		}
+
+		.projet h2, .formation h2 {
+			font-size: 1.1rem;
+		}
+
+		.tab {
+			margin-left: 0;
+		}
+	}
 
 </style>

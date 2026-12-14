@@ -1,0 +1,831 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/XAVPHOTO.jpeg';
+import cv from '../assets/CV_Xavier_Dufy_ATS_4.pdf';
+import cvEn from '../assets/CV_Xavier_Dufy_EN_3.pdf';
+
+const { lang = 'fr' } = Astro.props as { lang?: 'fr' | 'en' };
+const currentCv = lang === 'fr' ? cv : cvEn;
+const cvFilename = lang === 'fr' ? 'CV_Xavier_Dufy.pdf' : 'CV_Xavier_Dufy_EN.pdf';
+
+const texts = {
+	fr: {
+		about: "À propos",
+		navSkills: "Compétences",
+		navPath: "Parcours",
+		navContact: "Contact",
+		navCv: "CV PDF",
+		badge: "Élève-ingénieur — Télécom SudParis (IP Paris)",
+		subtitle: "Élève-ingénieur en informatique généraliste",
+		pitch: "Passionné par le développement, la rigueur algorithmique et la conception technique, doté d'une solide culture scientifique.",
+		download: "Télécharger le CV",
+		talk: "Discutons-en",
+		aboutTitle: "À propos",
+		aboutText: "Actuellement élève-ingénieur en informatique généraliste à Télécom SudParis (Institut Polytechnique de Paris), je construis mon parcours à la croisée des mathématiques, de la rigueur des classes préparatoires (CPGE MPSI/MP) et de l'ingénierie logicielle. Curieux, analytique et investi dans mes projets techniques et associatifs, je cherche à concevoir des solutions robustes et efficaces.",
+		skillsTitle: "Skills & Langues",
+		languages: "LANGAGES",
+		tools: "OUTILS ET ENVIRONNEMENTS",
+		french: "🇫🇷 Français",
+		native: "Natif",
+		english: "🇬🇧 Anglais",
+		spanish: "🇪🇸 Espagnol",
+		projectsTitle: "Parcours professionnel & Projets",
+		gdsDate: "Septembre 2026 - Présent",
+		gdsTitle: "Graines de Scientifiques : Projet GATE, Secrétaire",
+		gds1: "- Programme de vulgarisation scientifique auprès d'élèves d'une MJC et d'un collège d'Évry, mené par une équipe de 8 étudiants ingénieurs",
+		gds2: "- Gestion de l'information au sein de l'équipe",
+		gds3: "- Préparation et animation d'ateliers et de présentations devant des élèves, avec explication orale de notions techniques",
+		siteDate: "Novembre 2026 - Décembre 2026",
+		site1: "- Site présentant mes projets et mon parcours, conçu, développé et mis en ligne seul",
+		tipeDate: "Décembre 2025 - Juin 2026",
+		tipeTitle: "TIPE : Amortisseur Dynamique Accordé",
+		tipe1: "- Problématique : comment un amortisseur dynamique accordé peut-il limiter les oscillations et renforcer la sécurité d'un bâtiment",
+		tipe2: "- Construction d'une maquette (structure et amortisseur pendulaire), mesure de la période propre et du décrément logarithmique",
+		tipe3: "- Modélisation du système couplé structure-pendule (équations, petits angles, fonctions de transfert), simulation Python avec et sans pendule",
+		tipe4: "- Optimisation de l'accord (critère de Den Hartog) et comparaison des types d'amortisseurs : passif, actif, semi-actif, hybride",
+		eduTitle: "Formation",
+		ingeTitle: "Cycle Ingénieur en Informatique Généraliste",
+		prepaTitle: "Classes Préparatoires aux Grandes Écoles (MPSI / MP Option Info)",
+		bacTitle: "Baccalauréat : Mention Très Bien / Spécialités Maths, Physique-Chimie et NSI",
+		contactTitle: "Contact",
+		contactText: "Une opportunité de stage, un projet ou simplement envie d'échanger ? N'hésite pas à m'envoyer un email.",
+	},
+	en: {
+		about: "About",
+		navSkills: "Skills",
+		navPath: "Experience",
+		navContact: "Contact",
+		navCv: "Resume PDF",
+		badge: "Engineering student — Télécom SudParis (IP Paris)",
+		subtitle: "Engineering student in general computer science",
+		pitch: "Passionate about software development, algorithmic rigour and technical design, with a strong scientific background.",
+		download: "Download my resume",
+		talk: "Let's talk",
+		aboutTitle: "About me",
+		aboutText: "I am currently studying general computer science engineering at Télécom SudParis (Institut Polytechnique de Paris). My path combines mathematics, the rigour of French preparatory classes (CPGE MPSI/MP) and software engineering. Curious, analytical and committed to my technical and student-society projects, I aim to design robust and efficient solutions.",
+		skillsTitle: "Skills & Languages",
+		languages: "PROGRAMMING LANGUAGES",
+		tools: "TOOLS & ENVIRONMENTS",
+		french: "🇫🇷 French",
+		native: "Native",
+		english: "🇬🇧 English",
+		spanish: "🇪🇸 Spanish",
+		projectsTitle: "Experience & Projects",
+		gdsDate: "September 2026 - Present",
+		gdsTitle: "Graines de Scientifiques: GATE Project, Secretary",
+		gds1: "- Science outreach programme for pupils at a youth centre and a middle school in Évry, run by a team of 8 engineering students",
+		gds2: "- Managing information within the team",
+		gds3: "- Preparing and leading workshops and presentations for pupils, explaining technical concepts aloud",
+		siteDate: "November 2026 - December 2026",
+		site1: "- Website showcasing my projects and background, designed, built and deployed on my own",
+		tipeDate: "December 2025 - June 2026",
+		tipeTitle: "Research project (TIPE): Tuned Mass Damper",
+		tipe1: "- Research question: how can a tuned mass damper limit oscillations and make a building safer?",
+		tipe2: "- Built a scale model (structure and pendulum damper) and measured the natural period and logarithmic decrement",
+		tipe3: "- Modelled the coupled structure-pendulum system (equations, small angles, transfer functions) and simulated it in Python with and without the pendulum",
+		tipe4: "- Optimised the tuning (Den Hartog criterion) and compared damper types: passive, active, semi-active, hybrid",
+		eduTitle: "Education",
+		ingeTitle: "Engineering Degree in General Computer Science",
+		prepaTitle: "Preparatory Classes for the Grandes Écoles (MPSI / MP, Computer Science option)",
+		bacTitle: "French Baccalauréat, highest honours / Majors: Mathematics, Physics-Chemistry and Computer Science",
+		contactTitle: "Contact",
+		contactText: "An internship opportunity, a project, or simply want to chat? Feel free to email me.",
+	},
+};
+
+const t = texts[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const other = lang === 'fr'
+	? { href: `${base}en/`, lang: 'en', label: 'EN' }
+	: { href: base, lang: 'fr', label: 'FR' };
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content="Portfolio de Xavier" />
+		<title>Xavier Dufy</title>
+	</head>
+	<body>
+		<header >
+			<h2 ><a href="#xav">Xavier Dufy</a></h2>
+
+			<nav >
+				<ul>
+					<li class="AP"><a href="#apropos">{t.about}</a></li>
+					<li class="EX"><a href="#expertise">{t.navSkills}</a></li>
+					<li class="PA"><a href="#parcours">{t.navPath}</a></li>
+					<li class="CO"><a href="#contact">{t.navContact}</a></li>
+					<li><a class="PDF" href={currentCv} download={cvFilename}>{t.navCv}</a></li>
+					<li><a href={other.href} lang={other.lang}>{other.label}</a></li>
+				</ul>
+			</nav>
+		</header>
+		<div id="xav" class="moi">
+			<div class="int">
+				<h5> {t.badge}</h5>
+			</div>
+			<div class="inf">
+				<div class="apropos">
+					<h1>Xavier Dufy</h1>
+					<h4>{t.subtitle}</h4>
+					<h5>{t.pitch}</h5>
+
+				</div>
+				<Image class="logo" src={logo} alt="logo" />
+			</div>
+			<div class="click">
+				<a class="dow" href={currentCv} download={cvFilename}>{t.download}</a>
+				<a class="link" href="https://www.linkedin.com/in/xavier-dufy-940382417/" target="_blank">LinkedIn</a>
+				<a class="disc" href="mailto:proxavierdufy@gmail.com">{t.talk}</a>
+			</div>
+		</div>
+		<div class="apropos2" id="apropos">
+			<h1 >{t.aboutTitle}</h1>
+			<p>{t.aboutText}</p>
+		</div>
+		<div class="skills" id="expertise">
+			<h1>{t.skillsTitle}</h1>
+			<div class="conteneur">
+				<div class="langages">
+					<h2>{t.languages}</h2>
+					<div class="cont">
+						<div>Bash</div>
+						<div>Python</div>
+						<div>Java</div>
+						<div>SQL</div>
+						<div>C(Ard.)</div>
+					</div>	
+				</div>
+				<div class="env">
+					<h2>{t.tools}</h2>
+					<div class="cont2">
+						<div>VS Code</div>
+						<div>Eclipse</div>
+						<div>Arduino</div>
+						<div>Linux</div>
+					</div>
+				</div>
+			</div>
+			<div class="fr">
+				<h2>{t.french}</h2>
+				<h2>{t.native}</h2>
+			</div>
+			<div class="en">
+				<h2>{t.english}</h2>
+				<h2>B2-C1</h2>
+			</div>
+			<div class="es">
+				<h2>{t.spanish}</h2>
+				<h2>A2</h2>
+			</div>
+		</div>
+
+		<div class="projet" id="parcours">
+			<h1>{t.projectsTitle}</h1>
+			<div class="contener2">
+				<div class="GDS">
+					<h2>{t.gdsDate}</h2>
+					<h3>{t.gdsTitle}</h3>
+					<p>Télécom SudParis – IP Paris</p>
+					<div class="tab">
+						<p>{t.gds1}</p>
+						<p>{t.gds2}</p>
+						<p>{t.gds3}</p>
+					</div>
+					
+				</div>
+				<div class="Site">
+					<h2>{t.siteDate}</h2>
+					<h3>Portfolio</h3>
+					<p>Télécom SudParis – IP Paris</p>
+					<div class="tab">
+						<p>{t.site1}</p>
+					</div>
+					
+				</div>
+				<div class="TIPE">
+					<h2>{t.tipeDate}</h2>
+					<h3>{t.tipeTitle}</h3>
+					<p>Lycée Descartes</p>
+					<div class="tab">
+						<p>{t.tipe1}</p>
+						<p>{t.tipe2}</p>
+						<p>{t.tipe3}</p>
+						<p>{t.tipe4}</p>
+					</div>
+					
+				</div>
+				
+			</div>
+		</div>
+
+		<div  class="formation">
+			<h1>{t.eduTitle}</h1>
+			<div class="contener">
+				<div class="inge">
+					<h2>2026-2029</h2>
+					<h3>{t.ingeTitle}</h3>
+					<p>Télécom SudParis — Institut Polytechnique de Paris (IP Paris), Évry(91)</p>
+				</div>
+				<div class="prepa">
+					<h2>2024-2026</h2>
+					<h3>{t.prepaTitle}</h3>
+					<p>Lycée Descartes, Tours(37)</p>
+				</div>
+				<div class="lycee">
+					<h2>2021-2024</h2>
+					<h3>{t.bacTitle}</h3>
+					<p>Lycée Thérèse Planiol, Loches(37)</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="contact" id="contact">
+			<h2>{t.contactTitle}</h2>
+			<p>{t.contactText}</p>
+			<div class="click2">
+				<a class="mail" href="mailto:proxavierdufy@gmail.com">Mail</a>
+				<a class="linke" href="https://www.linkedin.com/in/xavier-dufy-940382417/" target="_blank">LinkedIn</a>
+				<a class="git" href="https://github.com/Xav-git37" target="_blank">GitHub</a>
+			</div>
+		</div>
+
+		
+
+		<footer>
+			<p>© 2026 Xavier Dufy</p>
+		</footer>
+		
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		min-height: 100vh;
+		background-color: #0b1329;
+		scroll-behavior: smooth;
+	}
+	header {
+		top: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+		height: 80px;
+		background-color: #0a1229;
+		width: auto;
+		backdrop-filter: blur(12px);
+		position: sticky;
+		border-bottom: 1px solid #009dff;
+		z-index: 1000;
+	}
+	header h2 a{
+		text-decoration: none;
+		color: blue;
+	}
+	header ul {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+		list-style: none;
+	}
+
+	header ul a {
+		text-decoration: none;
+		color: #a5b2c8;
+		font-size: 18px;
+		transition: color 0.3s;
+	}
+
+	header ul a:hover {
+		color: aqua;
+	}
+
+	
+	
+	.PDF {
+		background: #009dff;
+		border-radius: 25px;
+		padding: 12px 25px;
+		color: white;
+	}
+
+	.PDF:hover {
+		background: #00c5ff;
+		color: white;
+	}
+
+	.moi{
+		margin: 5% auto 0 auto; 
+   	 	width: fit-content;    
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.moi .logo {
+		width: 150px;
+		height: 150px;
+		border-radius: 20%;
+		object-fit: cover;
+	}
+
+	.moi h1,h4,h5 {
+		color: white;
+	}
+
+	.int{
+		padding: 0;
+	}
+
+	.inf {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 40px;              
+		padding: 0;
+		
+		
+
+	}
+	.click{
+		padding: 0;
+	}
+
+	.click a{
+		text-decoration: none;
+		color: white;
+	}
+
+	.click a {
+		box-sizing: border-box;
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.7rem 1.4rem;
+		margin-right: 2%;
+		border-radius: 50px;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 0.95rem;
+		border: none;
+		cursor: pointer;
+		border: 1px solid #009dff;
+		transition: transform 0.3s ease;
+		
+	}
+
+	.click a:hover{
+		transform: scale(1.06);
+	}
+
+
+	.dow{
+		background: #009dff;
+		
+		
+		
+	}
+	.link{
+		background-color: #0f1936;
+		color: white;
+		
+	}
+	.disc{
+		background-color: #0f1936;
+		color: white;
+		
+	}
+
+	.apropos2 h1::before, .skills h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.apropos2 {
+		margin: 5% auto 0 auto;
+   	 	width: fit-content;     
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.apropos2 h1{
+		color: white;
+		
+		
+	}
+	.apropos2 p{
+		color: #75839b;
+	}
+
+	.skills{
+		margin: 5% auto 0 auto; 
+    	max-width: 64%;        
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.skills h1{
+		color: white;
+	}
+
+	.skills .conteneur {
+		display: flex;
+		gap: 24px;
+		margin: 24px 0 32px;
+	}
+
+	.skills .conteneur h2 {
+		margin: 0 0 18px;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: #009dff;
+		overflow-wrap: break-word;
+	}
+
+	.skills .conteneur .langages,
+	.skills .conteneur .env {
+		flex: 1;
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		border-radius: 20px;
+		padding: 22px 24px;
+		min-width: 0;
+	}
+
+	.cont,
+	.cont2 {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.cont div,
+	.cont2 div {
+		padding: 8px 16px;
+		border-radius: 50px;
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		color: #d6e2f5;
+		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+
+
+	.fr, .en, .es{
+		display: flex;
+		justify-content: space-between;
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		margin-top: 2%;
+		
+	}
+
+	.fr h2, .es h2, .en h2{
+		padding: 8px 16px;
+		color: white;
+		font-size: 1.2rem;
+	}
+
+	.projet{
+		margin: 5% auto 0 auto; 
+   	 	   
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.projet h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.projet .TIPE,.projet .GDS,.projet .Site {
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		border-radius: 20px;
+		padding: 22px 24px;
+	}
+
+	.projet .contener2 {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.projet h1, .projet h3{
+		color: white;
+	}
+
+	.projet h2{
+		color: #009dff;
+	}
+
+	.projet p{
+		color: #75839b;
+	}
+	.tab{
+		margin-left: 4%;
+	}
+
+	.formation{
+		margin: 5% auto 0 auto; 
+   	 	   
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.formation h1::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.formation h1, .formation h3{
+		color: white;
+	}
+
+	.formation h2{
+		color: #009dff;
+	}
+
+	.formation p{
+		color: #75839b;
+	}
+
+	.formation .contener {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	
+
+	.formation .prepa,.formation .lycee,.formation .inge {
+		background-color: #0b1329;
+		border: 1px solid #009dff;
+		border-radius: 20px;
+		padding: 22px 24px;
+	}
+
+	.contact{
+		margin: 5% auto 0 auto; 
+   	 	width: fit-content;    
+    	max-width: 64%;         
+		background-color: #0f1936;
+		padding: 25px 35px;     
+		box-sizing: border-box;
+		border: 1px solid #009dff;
+		border-radius: 25px;
+	}
+
+	.contact h2{
+		color: white;
+	}
+	.contact p{
+		color: #75839b;
+	}
+
+	.contact a{
+		text-decoration: none;
+		color: white;
+	}
+
+	.contact h2::before{
+		content: '';
+		display: inline-block;
+		width: 8px;
+		height: 24px;
+		background-color: #009dff;
+		border-radius: 4px;
+		margin-right: 2%;
+	}
+
+	.click2 {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 20px;
+		width: 100%;
+		margin-top: 24px;
+		padding: 0;
+	}
+
+	.click2 a {
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.7rem 1.4rem;
+		margin: 0;
+		border-radius: 50px;
+		font-weight: 600;
+		font-size: 0.95rem;
+		cursor: pointer;
+		border: 1px solid #009dff;
+		transition: transform 0.3s ease;
+	}
+
+	.click2 a:hover {
+		transform: scale(1.06);
+	}
+
+
+	.mail{
+		background: #009dff;	
+	}
+	.linke{
+		background-color: #0f1936;
+		color: white;
+		
+	}
+	.git{
+		background-color: #0f1936;
+		color: white;
+		
+	}
+
+
+
+
+	footer{
+		display: flex;
+		justify-content: center;
+		background-color: #111a3a;
+		padding: 3rem 2rem;
+		margin-top: 5%;
+		border-top: 1px solid #009dff;
+	}
+
+	footer p{
+		color: #75839b;
+	}
+	@media (max-width: 1024px) {
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			width: auto;
+			max-width: none;
+			margin: 32px 24px 0;
+		}
+
+		header {
+			flex-wrap: wrap;
+			justify-content: space-between;
+			height: auto;
+			min-height: 80px;
+			padding: 0 24px;
+		}
+
+		header ul {
+			flex-wrap: wrap;
+			gap: 20px;
+			padding: 0;
+		}
+
+		.skills .conteneur {
+			flex-direction: column;
+		}
+
+		.click {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 20px;
+		}
+
+		.click a {
+		box-sizing: border-box;
+			margin: 0;
+		}
+	}
+	@media (max-width: 700px) {
+		header {
+			flex-direction: column;
+			justify-content: center;
+			padding: 10px 8px;
+		}
+
+		header h2 {
+			margin: 0 0 10px;
+			font-size: 1.25rem;
+		}
+
+		header ul {
+			justify-content: center;
+			gap: 8px 10px;
+			margin: 0;
+		}
+
+		header ul a {
+			font-size: 13px;
+		}
+
+		.PDF {
+			display: inline-block;
+			padding: 7px 12px;
+		}
+
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			margin: 20px 12px 0;
+			padding: 20px 16px;
+			border-radius: 20px;
+		}
+
+		.moi, .apropos2, .skills, .projet, .formation, .contact {
+			scroll-margin-top: 120px;
+		}
+
+		.moi {
+			text-align: center;
+		}
+
+		.inf {
+			flex-direction: column-reverse; /* photo au-dessus du nom */
+			gap: 8px;
+		}
+
+		.moi .logo {
+			width: 130px;
+			height: 130px;
+		}
+
+		h1 {
+			font-size: 1.5rem;
+		}
+
+		.click,
+		.click2 {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 12px;
+		}
+
+		.click a,
+		.click2 a {
+		box-sizing: border-box;
+			justify-content: center;
+			width: 100%;
+		}
+
+		.skills .conteneur .langages,
+		.skills .conteneur .env,
+		.projet .TIPE, .projet .GDS, .projet .Site,
+		.formation .prepa, .formation .lycee, .formation .inge {
+			padding: 16px;
+		}
+
+		.fr h2, .en h2, .es h2 {
+			padding: 0 12px;
+			font-size: 1rem;
+		}
+
+		.projet h2, .formation h2 {
+			font-size: 1.1rem;
+		}
+
+		.tab {
+			margin-left: 0;
+		}
+	}
+
+</style>
